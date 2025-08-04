@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AK - A Journey</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css?family=Pacifico|Montserrat:400,700&display=swap" rel="stylesheet">
+</head>
+<body class="slideshow-bg">
+  <audio id="bgMusic" src="meherbaan.mp3" autoplay></audio>
+  <div class="slideshow-container">
+    <img id="slideImg" src="" alt="Journey Photo" class="slide-img">
+    <div class="caption" id="slideCaption"></div>
+  </div>
+  <script>
+    // Slideshow images & captions
+    const images = [
+      {src: "image1.jpg", caption: "image1.jpg"},
+      {src: "image2.jpg", caption: "image2.jpg"},
+      {src: "image3.jpg", caption: "image3.jpg"},
+      {src: "image4.jpg", caption: "image4.jpg"},
+      {src: "image5.jpg", caption: "image5.jpg"},
+      {src: "image6.jpg", caption: "image6.jpg"},
+      {src: "image7.jpg", caption: "image7.jpg"},
+      {src: "image8.jpg", caption: "image8.jpg"},
+      {src: "image9.jpg", caption: "image9.jpg"},
+      {src: "image10.jpg", caption: "image10.jpg"},
+      {src: "image11.jpg", caption: "image11.jpg"},
+      {src: "image12.jpg", caption: "image12.jpg"}
+    ];
+    let index = 0;
+
+    const slideImg = document.getElementById('slideImg');
+    const slideCaption = document.getElementById('slideCaption');
+    function showSlide(i) {
+      slideImg.src = images[i].src;
+      slideCaption.textContent = images[i].caption;
+    }
+    function nextSlide() {
+      index++;
+      if (index < images.length) {
+        showSlide(index);
+      } else {
+        window.close(); // close window after last slide
+        window.opener.revealHeartWords(); // reveal button on main window
+      }
+    }
+    showSlide(index);
+    setInterval(nextSlide, 2500); // 2.5 seconds per slide
+  </script>
+</body>
+</html>
